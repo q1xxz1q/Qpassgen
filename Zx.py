@@ -96,45 +96,44 @@ def clear_console():
 def main():
     clear_console()
     print(ASCII)
-    print("Ø§ÙØªØ¨ ÙÙÙØ§ØªÙ ÙÙØµÙÙØ© Ø¨ÙØ³Ø§ÙØ© (ÙØ«Ø§Ù: Q1 Rachid 123).")
+    print("اكتب كلماتك مفصولة بمسافة (مثال: Q1 Rachid 123).")
     txt = input(">> ").strip()
     if not txt:
-        print("ÙØ§ ÙØªØ¨Øª Ø´Ù. Ø·ÙØ¹ÙØ§.")
+        print("ما كتبت شي. طلعنا.")
         return
     words = txt.split()
 
-    save = input("ØªØ­Ø¨ ØªØ­ÙØ¸ Ø§ÙØ¨Ø§Ø³ÙÙØ±Ø¯Ø§Øª ÙÙ ÙÙÙØ (y/N): ").strip().lower()
+    save = input("تحب تحفظ الباسوردات في ملف؟ (y/N): ").strip().lower()
     save_file = (save == 'y')
 
     filename = None
     fh = None
     try:
         if save_file:
-            filename = input("Ø§ÙØªØ¨ Ø§Ø³Ù Ø§ÙÙÙÙ ÙØ­ÙØ¸ Ø§ÙØ¨Ø§Ø³ÙÙØ±Ø¯Ø§Øª (ÙØ«Ø§Ù: mycodes.txt): ").strip()
+            filename = input("اكتب اسم الملف لحفظ الباسوردات (مثال: mycodes.txt): ").strip()
             if not filename:
-                print("ÙØ§ Ø§Ø®ØªØ±Øª Ø§Ø³Ù ÙÙÙ. Ø¥ÙØºØ§Ø¡ Ø§ÙØ­ÙØ¸.")
+                print("ما اخترت اسم ملف. إلغاء الحفظ.")
                 save_file = False
             else:
                 fh = open(filename, 'a', encoding='utf-8')
-                print(f"Ø±Ø§Ø­ ÙØªÙ Ø§ÙØ­ÙØ¸ ÙÙ Ø§ÙÙÙÙ: {filename}")
+                print(f"راح يتم الحفظ في الملف: {filename}")
 
-        print("\nØ§Ø¨Ø¯Ø£ Ø§ÙØªÙÙÙØ¯... Ø§Ø¶ØºØ· Ctrl+C Ø¹ÙØ´Ø§Ù ØªÙÙÙ.\n")
+        print("\nابدأ التوليد... اضغط Ctrl+C عشان توقف.\n")
         while True:
             pw = generate_one(words)
-            ts = time.strftime("%Y-%m-%d %H:%M:%S")
-            print(f"{ts}  {pw}")
+            print(pw)
             if fh:
                 fh.write(pw + "\n")
                 fh.flush()
             time.sleep(0.15)
     except KeyboardInterrupt:
-        print("\nØªÙÙÙØª Ø§ÙØªÙÙÙØ¯ â ØªÙ Ø§ÙØ¥ÙÙØ§Ø¡ Ø¨Ø£Ø¯Ø¨. ØªØ¨Ø§ ØªØ´ÙÙÙ Ø¨Ø¹Ø¯ÙÙ!")
+        print("\nتوقف التوليد — تم الإنهاء. نشوفك بعدين!")
     except Exception as e:
-        print("\nØµØ§Ø± Ø®Ø·Ø£:", e, file=sys.stderr)
+        print("\nصار خطأ:", e, file=sys.stderr)
     finally:
         if fh:
             fh.close()
-    print("\n-- Qpassgen -- Ø§ÙØªÙÙ Ø§ÙØªØ´ØºÙÙ. Ø¨Ø§ÙØ¹Ù! --")
+    print("\n-- Qpassgen -- انتهى التشغيل. بايعك! --")
 
 if __name__ == "__main__":
     main()
